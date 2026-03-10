@@ -32,7 +32,7 @@ model = pkl.load(open("model.pkl","rb"))
 
 import numpy as np
 import pandas as pd
-nput_df = pd.DataFrame([[gender, snrciti, partner, dependents, tenure, phone, line,
+input_df = pd.DataFrame([[gender, snrciti, partner, dependents, tenure, phone, line,
                           netservice, security, backup, protection, support, 
                          TV, movies, contract, bill, payment, charges, total]], 
                          columns=["gender", "SeniorCitizen", "Partner", "Dependents", 

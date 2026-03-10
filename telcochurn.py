@@ -21,6 +21,9 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GridSearchCV, KFold
 
 df=pd.DataFrame(pd.read_csv('Telco.csv'))
+# TotalCharges is stored as a string in the CSV — convert to numeric
+df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')
+df.dropna(subset=['TotalCharges'], inplace=True)
 df.head(3)
 
 df.tail(3)
@@ -61,9 +64,12 @@ params1={
     'max_depth':[5,6,7],
     'min_samples_split':[5,10,20]
 }
+params1_xgb={
+    'max_depth':[5,6,7],
+}
 params2={
     'C':[300,500,700],
-    'max_iter':[10,30,50],
+    'max_iter':[100, 300, 500],
 }
 cv_lr=GridSearchCV(
     LogisticRegression(),
@@ -83,7 +89,7 @@ cv_forest=GridSearchCV(
 cv_xgb=GridSearchCV(
     XGBClassifier(),
     cv=kv,
-    param_grid=params1,
+    param_grid=params1_xgb,
 )
 
 cv_lr.fit(X_train_scaled,y_train)
